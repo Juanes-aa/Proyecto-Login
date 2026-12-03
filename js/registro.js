@@ -27,7 +27,7 @@ function validarCorreo() {
 }
 
 function validarPassword() {
-    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$/.test(password.value)) {
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$/.test(password.value)) {
         document.querySelector("#errorPassword").textContent =
         "Min. 8 caracteres, mayuscula, minuscula, numero y especial";
         return false;
@@ -58,7 +58,7 @@ form.addEventListener("submit", function (event) {
 
     const nuevoUsuario = {
         nombre: nombre.value.trim(),
-        correo: correo.value.trim(),|
+        correo: correo.value.trim().toLowerCase(),
         password: password.value
     };
 

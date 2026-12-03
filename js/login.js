@@ -8,7 +8,8 @@ form.addEventListener("submit", function (e) {
     const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
 
     const usuarioEncontrado = usuarios.find(function (usuario) {
-        return usuario.correo === correo.value.trim() && usuario.password === password.value;
+        return usuario.correo.toLowerCase() === correo.value.trim().toLowerCase() &&
+            usuario.password === password.value;
     });
 
     if (usuarioEncontrado) {
